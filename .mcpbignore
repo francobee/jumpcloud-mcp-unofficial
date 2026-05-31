@@ -1,0 +1,8 @@
+node_modules/
+src/
+dist/
+tsconfig.json
+*.ts
+*.lock
+.gitignore
+README*

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "jumpcloud-unofficial",
+  "version": "1.0.0",
+  "description": "Unofficial JumpCloud MCP — manage users, devices, groups, apps, commands, and events via Claude.",
+  "author": { "name": "Francis Battikha" },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "JUMPCLOUD_API_KEY": "${user_config.apiKey}"
+      }
+    }
+  },
+  "user_config": {
+    "apiKey": {
+      "type": "string",
+      "title": "JumpCloud API Key",
+      "description": "Your JumpCloud API key. Found in JumpCloud Admin Console → API Settings.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": ["darwin", "win32", "linux"]
+  }
+}
